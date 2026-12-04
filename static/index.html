@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ask your database</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="layout">
+      <header class="topbar">
+        <a class="brand" href="/">Query<span>Craft</span></a>
+        <a class="docs-link" href="/docs">API docs</a>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">TEXT TO SQL · POSTGRESQL</p>
+        <h1>Ask your data<br><span>in plain English.</span></h1>
+        <p class="subhead">Get a clear answer, not a guess. If your request is ambiguous, the assistant will ask a follow-up before querying.</p>
+      </section>
+
+      <section class="workspace" aria-label="Database assistant">
+        <div class="workspace-head">
+          <div>
+            <p class="eyebrow">DATABASE ASSISTANT</p>
+            <h2>Start a conversation</h2>
+          </div>
+          <button id="schema-button" class="quiet-button" type="button">View schema</button>
+        </div>
+
+        <div id="conversation" class="conversation" aria-live="polite">
+          <div class="welcome-message">
+            <span class="sparkle">✳</span>
+            <p>Try asking something like <button class="example" type="button">“Which customers placed the most orders last month?”</button></p>
+          </div>
+        </div>
+
+        <form id="query-form" class="composer">
+          <label class="sr-only" for="question">Ask a question about your data</label>
+          <textarea id="question" name="question" rows="2" maxlength="2000" placeholder="Ask a question about your data…" required></textarea>
+          <div class="composer-footer">
+            <span>Generated queries are checked and run read-only.</span>
+            <button id="submit-button" class="submit-button" type="submit">Ask <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <div class="workspace-bottom">
+          <span class="security-note"><span class="status-dot"></span> Read-only query execution</span>
+          <button id="reset-button" class="text-button" type="button">New conversation</button>
+        </div>
+      </section>
+
+      <footer>Powered by Gemini · PostgreSQL · Pydantic</footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
